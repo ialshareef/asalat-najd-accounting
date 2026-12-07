@@ -36,13 +36,15 @@ jobs:
         run: |
           mkdir -p dist
           cp android/app/build/outputs/apk/debug/app-debug.apk "dist/asalat-najd-${VER}.apk"
+      - name: Prepare release notes
+        run: |
+          awk -v v="$VER" '/^## / { if (started) exit; if ($0 ~ "^## "v"([ ]|$)") { started=1; next } else next } started { print }' CHANGELOG.md > release_body.md
+          if [ ! -s release_body.md ]; then printf 'الإصدار %s' "$VER" > release_body.md; fi
+          echo "----- release notes -----"; cat release_body.md
       - name: Publish Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ env.VER }}
           name: ${{ env.VER }}
           files: dist/*.apk
-          body: |
-            تطبيق حسابات أصالة نجد — الإصدار ${{ env.VER }}
-            أندرويد: نزّل ملف .apk وفعّل "تثبيت من مصادر غير معروفة".
-            آيفون: استخدم الموقع كتطبيق عبر إضافته للشاشة الرئيسية من Safari.
+          body_path: release_body.md
