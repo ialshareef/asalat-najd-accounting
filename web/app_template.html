@@ -49,7 +49,7 @@ input,select,textarea{font-family:var(--body);font-size:15px}
 .nav .logout:hover{background:color-mix(in srgb,var(--bad) 12%,transparent)}
 
 .main{display:flex;flex-direction:column;min-width:0;height:100%}
-.top{display:flex;align-items:center;gap:14px;padding:14px max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));
+.top{display:flex;align-items:center;gap:14px;padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 14px max(16px,env(safe-area-inset-left,0px));
   border-bottom:1px solid var(--line);background:var(--surface);position:sticky;top:0;z-index:5}
 .top h2{font-size:19px}
 .top .sp{flex:1}
@@ -176,7 +176,7 @@ td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
 .app.narrow .nav.open,[dir="rtl"] .app.narrow .nav.open{transform:translateX(0);pointer-events:auto}
 .app.narrow .mobonly{display:inline-flex}
 .app.narrow .grid2{grid-template-columns:1fr}
-@media(max-width:560px){.row2{grid-template-columns:1fr}.top h2{font-size:17px}.hidesm{display:none}}
+@media(max-width:560px){.row2{grid-template-columns:1fr}.top h2{font-size:17px}.hidesm{display:none}.tiles{grid-template-columns:1fr 1fr;gap:10px}.tile{padding:13px 14px}.tile .v{font-size:23px}.tile .v small{font-size:13px}}
 @media print{.nav,.top,.secttl,.navscrim,.ract{display:none!important}.app{display:block}.view{overflow:visible;padding:0}.receipt{border:0;max-width:100%}}
 </style>
 
@@ -189,7 +189,7 @@ td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
 var SB_URL="__SBURL__", SB_KEY="__ANON__";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
 var session=null, authMode="login", busy=false;
-var APP_VERSION="1.1.0";
+var APP_VERSION="1.1.1";
 var APP_URL=(typeof location!=="undefined"?location.origin:"");
 var DEV_NAME="فواز الشريف"; var DEV_EMAIL="alshareefawaz@gmail.com";
 
