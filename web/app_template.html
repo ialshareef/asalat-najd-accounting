@@ -2,6 +2,7 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=El+Messiri:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.0/dist/umd/supabase.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
 <style>
 :root{
   --bg:#efe9dd; --surface:#faf6ee; --surface-2:#f3ecdd; --fg:#2a241c; --muted:#7c7161; --line:#ded5c4;
@@ -190,7 +191,7 @@ td.num,th.num{text-align:end;font-variant-numeric:tabular-nums}
 var SB_URL="__SBURL__", SB_KEY="__ANON__";
 var sb=window.supabase.createClient(SB_URL,SB_KEY);
 var session=null, authMode="login", busy=false;
-var APP_VERSION="1.1.2";
+var APP_VERSION="1.2.0";
 var APP_URL=(typeof location!=="undefined"?location.origin:"");
 var DEV_NAME="فواز الشريف"; var DEV_EMAIL="alshareefawaz@gmail.com";
 
@@ -212,7 +213,7 @@ var T={
     freeText:"وصف حر (تلبيس / مخصص)",cash:"نقدي",simplifiedTax:"فاتورة ضريبية مبسطة",sellerVat:"الرقم الضريبي",
     currency:"ر.س",qrNote:"رمز الاستجابة السريعة (هيئة الزكاة والضريبة)",thanks:"شكراً لتعاملكم معنا",
     none:"لا يوجد",openingBal:"رصيد افتتاحي",saved:"تم الحفظ",deleted:"تم الحذف",noParty:"لا يوجد سجلات",noProd:"لا توجد أصناف",
-    by:"الوحدة",qtyShort:"كمية",lang:"English",lastPrice:"آخر تحديث للسعر",priceLog:"سجل الأسعار",noHist:"لا يوجد تغييرات على السعر بعد",saveNewItems:"حفظ الأصناف الجديدة في المخزون",oldv:"السابق",newv:"الجديد",addedN:"أُضيف للمخزون",updated:"حُدّث",log:"السجل",never:"—",tel:"هاتف",version:"الإصدار",about:"عن التطبيق",appLink:"رابط التطبيق",developer:"المطوّر",checkUpdate:"تحقق من التحديثات",upToDate:"أنت على أحدث إصدار",updErr:"تعذّر التحقق من التحديثات",updateAvailable:"يتوفر تحديث جديد",updateNow:"تحديث الآن",payment:"دفعة",payments:"الدفعات",addPayment:"تسجيل دفعة",note:"ملاحظة",vatPrint:"طباعة الإقرار",printTitle:"الإقرار الضريبي",period:"الفترة",barcode:"الباركود",scan:"مسح باركود",addByBarcode:"إضافة بالباركود",scanUnsupported:"المسح غير مدعوم هنا؛ أدخل الرمز يدوياً",notFoundCode:"لا يوجد صنف بهذا الباركود",paymentSaved:"تم تسجيل الدفعة",count:"العدد",noVatWarn:"⚠ لم تُدخل الرقم الضريبي بعد؛ لن تكون الفاتورة متوافقة ضريبياً. أدخله من الإعدادات.",
+    by:"الوحدة",qtyShort:"كمية",lang:"English",lastPrice:"آخر تحديث للسعر",priceLog:"سجل الأسعار",noHist:"لا يوجد تغييرات على السعر بعد",saveNewItems:"حفظ الأصناف الجديدة في المخزون",oldv:"السابق",newv:"الجديد",addedN:"أُضيف للمخزون",updated:"حُدّث",log:"السجل",never:"—",tel:"هاتف",version:"الإصدار",about:"عن التطبيق",appLink:"رابط التطبيق",developer:"المطوّر",checkUpdate:"تحقق من التحديثات",upToDate:"أنت على أحدث إصدار",updErr:"تعذّر التحقق من التحديثات",updateAvailable:"يتوفر تحديث جديد",updateNow:"تحديث الآن",payment:"دفعة",payments:"الدفعات",addPayment:"تسجيل دفعة",note:"ملاحظة",vatPrint:"طباعة الإقرار",printTitle:"الإقرار الضريبي",period:"الفترة",barcode:"الباركود",scan:"مسح باركود",addByBarcode:"إضافة بالباركود",scanUnsupported:"المسح غير مدعوم هنا؛ أدخل الرمز يدوياً",notFoundCode:"لا يوجد صنف بهذا الباركود",paymentSaved:"تم تسجيل الدفعة",count:"العدد",importData:"استيراد بيانات",adminTools:"أدوات الإدارة",entity:"نوع البيانات",chooseFile:"اختر ملف Excel أو CSV",downloadTemplate:"تنزيل نموذج",mapColumns:"مطابقة الأعمدة",importBtn:"استيراد الآن",imported:"تم استيراد",rowsN:"صف",ignore:"— تجاهل —",noRows:"لا توجد صفوف صالحة",importErr:"تعذّرت قراءة الملف",customersLbl:"العملاء",suppliersLbl:"الموردون",productsLbl:"الأصناف",importHint:"ارفع ملف العملاء أو الأصناف من نظامك القديم (Excel/CSV)، وسيطابق الأعمدة تلقائياً.",noVatWarn:"⚠ لم تُدخل الرقم الضريبي بعد؛ لن تكون الفاتورة متوافقة ضريبياً. أدخله من الإعدادات.",
     email:"البريد الإلكتروني",password:"كلمة المرور",loginBtn:"تسجيل الدخول",signupBtn:"إنشاء حساب",needAccount:"ليس لديك حساب؟ أنشئ حساباً",haveAccount:"لديك حساب؟ سجّل الدخول",
     syncing:"جارٍ الحفظ…",loadErr:"تعذّر الاتصال بالقاعدة",confirmClear:"سيُحذف كل شيء نهائياً. اكتب نعم للتأكيد.",working:"جارٍ التنفيذ…"},
   en:{appName:"Asalat Najd Accounts",company:"Asalat Najd Co.",
@@ -232,7 +233,7 @@ var T={
     freeText:"Free text (reupholstery / custom)",cash:"Cash",simplifiedTax:"Simplified Tax Invoice",sellerVat:"VAT No.",
     currency:"SAR",qrNote:"QR code (ZATCA)",thanks:"Thank you for your business",
     none:"None",openingBal:"Opening balance",saved:"Saved",deleted:"Deleted",noParty:"No records",noProd:"No products",
-    by:"Unit",qtyShort:"Qty",lang:"العربية",lastPrice:"Last price update",priceLog:"Price log",noHist:"No price changes yet",saveNewItems:"Save new items to inventory",oldv:"Old",newv:"New",addedN:"added to inventory",updated:"updated",log:"Log",never:"—",tel:"Tel",version:"Version",about:"About",appLink:"App link",developer:"Developer",checkUpdate:"Check for updates",upToDate:"You are on the latest version",updErr:"Could not check for updates",updateAvailable:"An update is available",updateNow:"Update now",payment:"Payment",payments:"Payments",addPayment:"Record payment",note:"Note",vatPrint:"Print return",printTitle:"VAT Return",period:"Period",barcode:"Barcode",scan:"Scan",addByBarcode:"Add by barcode",scanUnsupported:"Scanning not supported here; enter code manually",notFoundCode:"No product with this barcode",paymentSaved:"Payment recorded",count:"Count",noVatWarn:"⚠ No VAT number set — this invoice won't be tax-compliant. Add it in Settings.",
+    by:"Unit",qtyShort:"Qty",lang:"العربية",lastPrice:"Last price update",priceLog:"Price log",noHist:"No price changes yet",saveNewItems:"Save new items to inventory",oldv:"Old",newv:"New",addedN:"added to inventory",updated:"updated",log:"Log",never:"—",tel:"Tel",version:"Version",about:"About",appLink:"App link",developer:"Developer",checkUpdate:"Check for updates",upToDate:"You are on the latest version",updErr:"Could not check for updates",updateAvailable:"An update is available",updateNow:"Update now",payment:"Payment",payments:"Payments",addPayment:"Record payment",note:"Note",vatPrint:"Print return",printTitle:"VAT Return",period:"Period",barcode:"Barcode",scan:"Scan",addByBarcode:"Add by barcode",scanUnsupported:"Scanning not supported here; enter code manually",notFoundCode:"No product with this barcode",paymentSaved:"Payment recorded",count:"Count",importData:"Import data",adminTools:"Admin tools",entity:"Data type",chooseFile:"Choose Excel or CSV file",downloadTemplate:"Download template",mapColumns:"Map columns",importBtn:"Import now",imported:"Imported",rowsN:"rows",ignore:"— ignore —",noRows:"No valid rows",importErr:"Could not read the file",customersLbl:"Customers",suppliersLbl:"Suppliers",productsLbl:"Products",importHint:"Upload your customers or products file (Excel/CSV); columns are auto-matched.",noVatWarn:"⚠ No VAT number set — this invoice won't be tax-compliant. Add it in Settings.",
     email:"Email",password:"Password",loginBtn:"Sign in",signupBtn:"Create account",needAccount:"No account? Create one",haveAccount:"Have an account? Sign in",
     syncing:"Saving…",loadErr:"Could not reach the database",confirmClear:"Everything will be permanently deleted. Type yes to confirm.",working:"Working…"}
 };
@@ -452,6 +453,10 @@ function viewSetup(){
     '<div class="field"><label>'+t("lang")+'</label><select name="defLang"><option value="ar"'+(b.defLang==="ar"?" selected":"")+'>العربية</option><option value="en"'+(b.defLang==="en"?" selected":"")+'>English</option></select></div></div>'+
     '<button type="submit" class="btn">'+t("saveBiz")+'</button></form>'+
     '<hr style="border:0;border-top:1px solid var(--line);margin:22px 0">'+
+    '<h3 style="font-size:15px;margin-bottom:6px">'+t("adminTools")+'</h3>'+
+    '<p style="color:var(--muted);font-size:13px;margin:0 0 12px">'+t("importHint")+'</p>'+
+    '<button class="btn ghost" data-act="openImport">\u2B06 '+t("importData")+'</button>'+
+    '<hr style="border:0;border-top:1px solid var(--line);margin:22px 0">'+
     '<h3 style="font-size:15px;margin-bottom:6px">'+t("dataZone")+'</h3>'+
     '<p style="color:var(--muted);font-size:13px;margin:0 0 12px">'+esc(session&&session.user?session.user.email:"")+'</p>'+
     '<div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" data-act="logout">'+t("logout")+'</button><button class="btn danger" data-act="clearAll">'+t("clearAll")+'</button></div><p style="color:var(--muted);font-size:12px;margin-top:18px">'+t("version")+' '+APP_VERSION+'</p></div></div>';
@@ -480,6 +485,72 @@ function showUpdBar(ver){
   var el=document.getElementById("updbar");
   if(!el){ el=document.createElement("div"); el.id="updbar"; document.body.appendChild(el); }
   el.innerHTML='<span>'+t("updateAvailable")+' ('+esc(ver)+')</span><button class="btn sm" data-act="doReload">'+t("updateNow")+'</button>';
+}
+/* ---------- data import (admin) ---------- */
+var IMP={entity:"customers",rows:[],headers:[],map:{}};
+var IMPT={
+  customers:{table:"acc_parties",kind:"customer",fields:[["nameAr","الاسم",1,["الاسم","اسم","العميل","name","customer"]],["phone","الجوال",0,["جوال","هاتف","phone","mobile","tel"]],["vat","الرقم الضريبي",0,["ضريب","vat","tax"]],["opening","الرصيد المستحق",0,["رصيد","مستحق","balance","due"]]]},
+  suppliers:{table:"acc_parties",kind:"supplier",fields:[["nameAr","الاسم",1,["الاسم","اسم","المورد","name","supplier"]],["phone","الجوال",0,["جوال","هاتف","phone"]],["vat","الرقم الضريبي",0,["ضريب","vat","tax"]]]},
+  products:{table:"acc_products",fields:[["nameAr","الاسم",1,["الاسم","اسم","الصنف","المنتج","name","item","product"]],["type","النوع",0,["نوع","type"]],["cost","سعر التكلفة",0,["تكلف","شراء","cost","purchase"]],["price","سعر البيع",1,["بيع","سعر","price","sale"]],["stock","الكمية",0,["كمي","مخزون","رصيد","qty","stock","quantity"]],["minStock","حد التنبيه",0,["تنبيه","حد","min","reorder"]],["unitAr","الوحدة",0,["وحدة","unit"]],["barcode","الباركود",0,["باركود","barcode","qr"]],["sku","الرمز",0,["رمز","sku","code"]]]}
+};
+function num(v){var n=Number(String(v==null?"":v).replace(/[^\d.\-]/g,""));return isNaN(n)?0:n;}
+function openImport(){IMP={entity:"customers",rows:[],headers:[],map:{}};renderImport();}
+function renderImport(){
+  var e=IMP.entity,def=IMPT[e];
+  var opts=[["customers",t("customersLbl")],["suppliers",t("suppliersLbl")],["products",t("productsLbl")]].map(function(o){return '<option value="'+o[0]+'"'+(e===o[0]?" selected":"")+'>'+o[1]+'</option>';}).join("");
+  var mapHtml="";
+  if(IMP.headers.length){
+    mapHtml='<div style="margin-top:14px"><div style="font-weight:600;margin-bottom:10px">'+t("mapColumns")+' — '+IMP.rows.length+' '+t("rowsN")+'</div>'+
+      def.fields.map(function(f){var sel='<select data-impf="'+f[0]+'" style="padding:8px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--fg);min-width:150px"><option value="">'+t("ignore")+'</option>'+IMP.headers.map(function(h){return '<option value="'+esc(h)+'"'+(IMP.map[f[0]]===h?" selected":"")+'>'+esc(h)+'</option>';}).join("")+'</select>';
+        return '<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px"><label style="color:var(--muted);font-size:13px">'+f[1]+(f[2]?' <span style="color:var(--bad)">*</span>':"")+'</label>'+sel+'</div>';}).join("")+'</div>';
+  }
+  openModal('<div class="mhd"><h3>'+t("importData")+'</h3></div><div class="mbd">'+
+    '<div class="field"><label>'+t("entity")+'</label><select id="impEntity">'+opts+'</select></div>'+
+    '<div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px"><button type="button" class="btn ghost sm" data-act="dlTemplate">↓ '+t("downloadTemplate")+'</button></div>'+
+    '<div class="field"><label>'+t("chooseFile")+'</label><input type="file" id="impFile" accept=".csv,.xlsx,.xls"></div>'+
+    mapHtml+'</div><div class="mft"><button type="button" class="btn ghost" data-act="closeModal">'+t("cancel")+'</button>'+(IMP.headers.length?'<button type="button" class="btn" data-act="doImport">'+t("importBtn")+'</button>':"")+'</div>');
+}
+function importParseFile(file){
+  if(!file)return;
+  if(typeof XLSX==="undefined"){toast(t("importErr"));return;}
+  var isCsv=/\.csv$/i.test(file.name||"")||file.type==="text/csv"||file.type==="text/plain";
+  var r=new FileReader();
+  r.onload=function(){try{
+    var wb=isCsv?XLSX.read(new TextDecoder("utf-8").decode(new Uint8Array(r.result)),{type:"string",raw:true}):XLSX.read(new Uint8Array(r.result),{type:"array"});
+    var ws=wb.Sheets[wb.SheetNames[0]];
+    var rows=XLSX.utils.sheet_to_json(ws,{defval:""});
+    IMP.rows=rows; IMP.headers=rows.length?Object.keys(rows[0]):[]; IMP.map={};
+    var def=IMPT[IMP.entity];
+    def.fields.forEach(function(f){var hit=IMP.headers.filter(function(h){var hl=String(h).toLowerCase();return f[3].some(function(sy){return hl.indexOf(sy)>=0;});})[0];if(hit)IMP.map[f[0]]=hit;});
+    renderImport();
+  }catch(ex){toast(t("importErr"));}};
+  r.readAsArrayBuffer(file);
+}
+async function doImport(){
+  var def=IMPT[IMP.entity],recs=[];
+  IMP.rows.forEach(function(row){
+    var o={};def.fields.forEach(function(f){var h=IMP.map[f[0]];o[f[0]]=h?row[h]:"";});
+    if(!String(o.nameAr||"").trim())return;
+    if(IMP.entity==="products"){
+      var ty=String(o.type||"");var type=/متر|meter/i.test(ty)?"meter":(/خدم|service/i.test(ty)?"service":"piece");
+      recs.push({user_id:uidOf(),name_ar:String(o.nameAr).trim(),name_en:"",type:type,sku:String(o.sku||""),cost:num(o.cost),price:num(o.price),stock:num(o.stock),min_stock:num(o.minStock),unit_ar:String(o.unitAr||(type==="meter"?"متر":"قطعة")),unit_en:type==="meter"?"m":"pc",barcode:String(o.barcode||""),price_updated_at:new Date().toISOString()});
+    }else{
+      recs.push({user_id:uidOf(),kind:def.kind,name_ar:String(o.nameAr).trim(),name_en:"",phone:String(o.phone||""),vat:String(o.vat||""),opening:num(o.opening)});
+    }
+  });
+  if(!recs.length){toast(t("noRows"));return;}
+  for(var i=0;i<recs.length;i+=100){var ins=await sb.from(def.table).insert(recs.slice(i,i+100));if(ins.error)throw ins.error;}
+  await loadAll();closeModal();render();toast(t("imported")+" "+recs.length+" "+t("rowsN"));
+}
+function downloadTemplate(){
+  var def=IMPT[IMP.entity];
+  var headers=def.fields.map(function(f){return f[1];});
+  var sample=def.fields.map(function(f){
+    if(IMP.entity==="products")return {nameAr:"قماش سدو",type:"متر",cost:"45",price:"80",stock:"100",minStock:"20",unitAr:"متر",barcode:"",sku:""}[f[0]]||"";
+    return {nameAr:"محمد العتيبي",phone:"0551234567",vat:"",opening:"0"}[f[0]]||"";
+  });
+  var csv="﻿"+headers.join(",")+"\n"+sample.join(",")+"\n";
+  var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));a.download="template-"+IMP.entity+".csv";document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(a.href);},1500);
 }
 function payModal(inv){
   var tt=invTotals(inv);
@@ -664,6 +735,9 @@ document.addEventListener("click",function(e){
   if(a==="closePrint"){closePrint();return}
   if(a==="addBarcode"){addBarcode();return}
   if(a==="scanBarcode"){scanBarcode();return}
+  if(a==="openImport"){openImport();return}
+  if(a==="dlTemplate"){downloadTemplate();return}
+  if(a==="doImport"){guard(doImport);return}
   if(a==="toggleAuth"){authMode=authMode==="signup"?"login":"signup";renderAuth();return}
   if(a==="logout"){doLogout();return}
   if(a==="newInv"){currentInvoiceView=null;newInvModal();return}
@@ -714,6 +788,7 @@ document.addEventListener("submit",function(e){
   if(f.id==="clearform"){var d=new FormData(f),v=(d.get("confirm")||"").trim().toLowerCase();if(v==="نعم"||v==="yes"){closeModal();guard(clearAllData)}else{closeModal()}return}
 });
 window.addEventListener("hashchange",function(){var r=(location.hash||"#dashboard").slice(1).split(";")[0];if(r!==route){route=r;currentInvoiceView=null;render()}});
+document.addEventListener("change",function(e){var el=e.target;if(el.id==="impEntity"){IMP.entity=el.value;IMP.headers=[];IMP.rows=[];IMP.map={};renderImport();}else if(el.id==="impFile"){importParseFile(el.files&&el.files[0]);}else if(el.getAttribute&&el.getAttribute("data-impf")){IMP.map[el.getAttribute("data-impf")]=el.value;}});
 
 /* ---------- boot ---------- */
 (async function(){
